@@ -880,3 +880,133 @@ body {
         justify-content: center;
     }
 }
+
+/* Hotel recommendation cards */
+.hotel-recommendations {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.hotel-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 18px;
+    background: #fdfbf7;
+    border: 1px solid rgba(81, 26, 26, 0.16);
+    border-radius: 10px;
+    color: var(--maroon);
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(81, 26, 26, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.hotel-card > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hotel-card strong {
+    font-family: var(--heading-font);
+    color: var(--maroon);
+    font-size: 1rem;
+}
+
+.hotel-card span {
+    color: #666;
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+.hotel-card > i {
+    color: var(--gold);
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.hotel-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(212, 175, 55, 0.75);
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(81, 26, 26, 0.10);
+}
+
+/* Visa FAQ cards and readable travel instructions */
+.visa-recommendations {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 18px 0 24px;
+}
+
+.visa-card {
+    padding: 20px;
+    background: #fdfbf7;
+    border: 1px solid rgba(81, 26, 26, 0.16);
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+}
+
+.visa-card h4,
+.faq-answer h4 {
+    color: var(--maroon);
+    font-family: var(--heading-font);
+    margin: 20px 0 10px;
+}
+
+.visa-card h4:first-child {
+    margin-top: 0;
+}
+
+.visa-card p,
+.faq-answer p {
+    margin-bottom: 12px;
+}
+
+.faq-answer ol,
+.faq-answer ul {
+    padding-left: 22px;
+    margin: 12px 0 18px;
+}
+
+.faq-answer li {
+    margin-bottom: 9px;
+    line-height: 1.65;
+}
+
+.faq-answer a {
+    color: var(--maroon);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 3px;
+}
+
+.faq-answer a:hover {
+    color: #8a5555;
+}
+
+.visa-note {
+    background: rgba(212, 175, 55, 0.10);
+    border-left: 3px solid var(--gold);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 16px 0;
+    color: #5d5550;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 480px) {
+    .hotel-card {
+        padding: 14px;
+    }
+
+    .visa-card {
+        padding: 16px;
+    }
+}
+
