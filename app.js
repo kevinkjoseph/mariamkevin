@@ -131,4 +131,64 @@ document.addEventListener('DOMContentLoaded', () => {
             rsvpModal.style.display = 'none';
         }
     });
+
+    // Our Photos gallery: arrows, swipe gestures and photo dots
+    const photoSlider = document.getElementById('photoSlider');
+    const photoViewport = document.getElementById('photoViewport');
+    const photoTrack = document.getElementById('photoTrack');
+    const photoDotsContainer = document.getElementById('photoDots');
+    const photoCounter = document.getElementById('photoCounter');
+
+    if (photoSlider && photoViewport && photoTrack && photoDotsContainer && photoCounter) {
+        const photoSlides = Array.from(photoTrack.querySelectorAll('.photo-slide'));
+        const photoCount = photoSlides.length;
+        let activePhoto = 0;
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        const photoDots = photoSlides.map((_, index) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'photo-dot';
+            dot.setAttribute('aria-label', `Show photo ${index + 1}`);
+            dot.addEventListener('click', () => showPhoto(index));
+            photoDotsContainer.appendChild(dot);
+            return dot;
+        });
+
+        function showPhoto(index) {
+            activePhoto = (index + photoCount) % photoCount;
+            photoTrack.style.transform = `translateX(-${activePhoto * 100}%)`;
+            photoDots.forEach((dot, dotIndex) => {
+                const isActive = dotIndex === activePhoto;
+                dot.classList.toggle('active', isActive);
+                dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+            });
+            photoCounter.textContent = `${String(activePhoto + 1).padStart(2, '0')} / ${String(photoCount).padStart(2, '0')}`;
+        }
+
+        photoSlider.querySelector('.photo-prev')?.addEventListener('click', () => showPhoto(activePhoto - 1));
+        photoSlider.querySelector('.photo-next')?.addEventListener('click', () => showPhoto(activePhoto + 1));
+
+        photoViewport.addEventListener('touchstart', (event) => {
+            touchStartX = event.changedTouches[0].screenX;
+            touchStartY = event.changedTouches[0].screenY;
+        }, { passive: true });
+
+        photoViewport.addEventListener('touchend', (event) => {
+            const deltaX = event.changedTouches[0].screenX - touchStartX;
+            const deltaY = event.changedTouches[0].screenY - touchStartY;
+            if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+                showPhoto(activePhoto + (deltaX < 0 ? 1 : -1));
+            }
+        }, { passive: true });
+
+        photoSlider.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowLeft') showPhoto(activePhoto - 1);
+            if (event.key === 'ArrowRight') showPhoto(activePhoto + 1);
+        });
+
+        showPhoto(0);
+    }
+
 });
